@@ -367,3 +367,5 @@ img.photo.wide { height: 460px; margin-top: 4rem; }
 .contact-card a:hover { border-color: var(--charcoal); }
 .contact-note { padding: 1rem 0 5rem; color: var(--muted); }
 @media (max-width: 760px) { .contact-grid { grid-template-columns: 1fr; } }
+.content-cols .content-quote, .media-text .content-quote { padding: 1.5rem; }
+.content-cols .content-quote p, .media-text .content-quote p { font-size: 1.05rem; }

@@ -283,9 +283,13 @@ def page_blocks(key):
     main = s.select_one('.post-content') or s.select_one('.main-content') or s.body
     return flatten(blocks_of(main))
 
+DATE_ONLY = re.compile(r'^\s*((January|February|March|April|May|June|July|August|September|October|November|December)\s+(\d{1,2},\s*)?20\d\d)\s*$')
 def first_text(blocks):
     for b in blocks:
-        if b[0] == 'p': return re.sub('<[^>]+>', '', b[1])
+        if b[0] == 'p':
+            t = re.sub('<[^>]+>', '', b[1])
+            if DATE_ONLY.match(t) or len(t) < 25: continue
+            return t
         if b[0] in ('media',):
             t = first_text(b[3])
             if t: return t
@@ -335,6 +339,7 @@ for slug in POSTS:
     else:
         mon, yr = guess_date(key, blocks, p['html']); full = f'{mon} {yr}' if mon else ''
     hero, body_blocks = take_hero(blocks)
+    body_blocks = [b for i, b in enumerate(body_blocks) if not (i < 3 and b[0] == 'p' and DATE_ONLY.match(re.sub('<[^>]+>', '', b[1])))]
     excerpt = first_text(body_blocks)[:180]
     def any_img(bl):
         for x in bl:
