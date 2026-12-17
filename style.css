@@ -299,7 +299,7 @@ img.photo.wide { height: 460px; margin-top: 4rem; }
 }
 
 /* ---- Rich content from the original pages ---- */
-.page-body { padding: 4.5rem 0 5rem; max-width: 960px; }
+.page-body { padding: 4.5rem 0 5rem; }
 .rich h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); margin: 2.8rem 0 1rem; }
 .rich h3 { font-size: 1.35rem; margin: 2rem 0 .6rem; color: var(--charcoal); }
 .rich > h2:first-child, .rich > h3:first-child { margin-top: 0; }
