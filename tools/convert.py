@@ -163,12 +163,19 @@ def flatten(blocks):
         cols = [(w, bl) for w, bl in cols if bl]
         if not cols: continue
         if len(cols) == 1: out.extend(cols[0][1]); continue
-        img_only = [all(x[0] == 'img' for x in bl) for w, bl in cols]
+        def as_imgs(bl):
+            r = []
+            for x in bl:
+                if x[0] == 'img': r.append(x)
+                elif x[0] == 'gallery': r.extend(x[1])
+                else: return None
+            return r
+        img_only = [as_imgs(bl) is not None for w, bl in cols]
         if all(img_only):
-            out.append(('gallery', [x for w, bl in cols for x in bl])); continue
+            out.append(('gallery', [x for w, bl in cols for x in as_imgs(bl)])); continue
         if len(cols) == 2 and any(img_only) and not all(img_only):
             side = 'left' if img_only[0] else 'right'
-            imgs = cols[0][1] if img_only[0] else cols[1][1]
+            imgs = as_imgs(cols[0][1]) if img_only[0] else as_imgs(cols[1][1])
             text = cols[1][1] if img_only[0] else cols[0][1]
             out.append(('media', side, imgs, text)); continue
         out.append(('cols', [bl for w, bl in cols]))
@@ -326,8 +333,19 @@ for slug in POSTS:
         mon, yr = guess_date(key, blocks, p['html']); full = f'{mon} {yr}' if mon else ''
     hero, body_blocks = take_hero(blocks)
     excerpt = first_text(body_blocks)[:180]
+    def any_img(bl):
+        for x in bl:
+            if x[0] == 'img': return x[1]
+            if x[0] == 'gallery' and x[1]: return x[1][0][1]
+            if x[0] == 'media' and x[2]: return x[2][0][1]
+            if x[0] == 'cols':
+                for c in x[1]:
+                    r = any_img(c)
+                    if r: return r
+        return None
+    card_img = hero[1] if hero else any_img(body_blocks)
     posts_meta.append(dict(slug=slug, url=f'/news/{slug}/', title=title, date=full, sort=(yr or 0, MONTHS.index(mon) if mon else 0),
-                           img=hero[1] if hero else None, excerpt=excerpt))
+                           img=card_img, excerpt=excerpt))
     hero_html = f'<div class="container article-feature">{r_img(hero)}</div>' if hero else ''
     body = f'''  <article>
     <section class="article-hero{'' if hero else ' no-feature'}">
