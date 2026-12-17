@@ -288,7 +288,7 @@ def first_text(blocks):
     for b in blocks:
         if b[0] == 'p':
             t = re.sub('<[^>]+>', '', b[1])
-            if DATE_ONLY.match(t) or len(t) < 25: continue
+            if DATE_ONLY.match(t) or len(t) < 25 or (len(t) < 45 and t.rstrip().endswith(',')): continue
             return t
         if b[0] in ('media',):
             t = first_text(b[3])
@@ -352,7 +352,7 @@ for slug in POSTS:
                     if r: return r
         return None
     card_img = hero[1] if hero else any_img(body_blocks)
-    posts_meta.append(dict(slug=slug, url=f'/news/{slug}/', title=title, date=full, sort=(yr or 0, MONTHS.index(mon) if mon else 0),
+    posts_meta.append(dict(slug=slug, url=f'/news/{slug}/', title=title, date=full, sort=(yr or 0, (MONTHS.index(mon) if mon else 0) + (int(re.search(r' (\d{1,2}),', full).group(1)) / 100 if re.search(r' (\d{1,2}),', full or '') else 0)),
                            img=card_img, excerpt=excerpt))
     hero_html = f'<div class="container article-feature">{r_img(hero)}</div>' if hero else ''
     body = f'''  <article>
