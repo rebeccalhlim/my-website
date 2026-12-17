@@ -248,3 +248,38 @@ img.photo.wide { height: 460px; margin-top: 4rem; }
   .scholar-quote { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); padding-top: 1.5rem; }
   .article-hero { padding: 3.5rem 0 7rem; }
 }
+
+/* ---- Program (scholar directory) pages ---- */
+.program-hero { padding-bottom: 5rem; }
+.program-stats { background: var(--white); padding: 2.5rem 0; border-bottom: 1px solid var(--line); }
+.program-stats strong { display: block; font-family: var(--display); font-weight: 400; font-size: 2.6rem; color: var(--charcoal); line-height: 1.1; }
+.program-stats span { font-family: var(--serif); font-style: italic; color: var(--muted); font-size: .95rem; }
+.impact-grid.three { grid-template-columns: repeat(3, 1fr); }
+.program-intro { padding: 4rem 0 1rem; text-align: center; }
+.program-intro p { font-size: 1.15rem; color: var(--text); }
+.cohort-jump { margin-top: 1.5rem; font-family: var(--serif); display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+.cohort-jump span { font-style: italic; color: var(--muted); }
+.cohort-jump a { color: var(--charcoal); text-decoration: none; border-bottom: 1px solid var(--grey); }
+.program-list { padding: 2rem 0 5rem; }
+.cohort { padding-top: 3rem; scroll-margin-top: 90px; }
+.cohort-head { display: flex; align-items: baseline; gap: 1rem; border-bottom: 1px solid var(--line); padding-bottom: .8rem; margin-bottom: 2rem; }
+.cohort-head h2 { margin: 0; font-size: 2rem; }
+.cohort-head span { font-family: var(--serif); font-style: italic; color: var(--muted); }
+.profile-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 2rem; }
+.profile { background: var(--white); display: flex; flex-direction: column; transition: box-shadow .2s, transform .2s; }
+.profile:hover { box-shadow: 0 14px 30px rgba(0,0,0,.08); transform: translateY(-3px); }
+.profile-photo { aspect-ratio: 4 / 5; overflow: hidden; background: var(--line); }
+.profile-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 25%; display: block; }
+.profile-body { padding: 1.4rem 1.4rem 1.6rem; }
+.profile-body h3 { margin: 0; font-size: 1.3rem; color: var(--charcoal); }
+.profile-body p { margin: 0; font-size: .95rem; line-height: 1.5; }
+.profile-body .country { font-family: var(--serif); font-style: italic; color: var(--muted); margin: .1rem 0 .9rem; }
+.profile-body .uni { font-weight: 600; color: var(--text); }
+.profile-body .prog { color: var(--muted); }
+.badges { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .9rem; }
+.badge { font-size: .78rem; padding: .2rem .6rem; border: 1px solid var(--grey); color: var(--dark); border-radius: 999px; }
+.badge-grad { background: var(--charcoal); color: var(--white); border-color: var(--charcoal); }
+.profile-body .now { margin-top: .9rem; padding-top: .9rem; border-top: 1px solid var(--line); color: var(--text); font-size: .9rem; }
+.profile-body .now em { font-family: var(--serif); color: var(--muted); }
+.other-program { background: var(--white); padding: 5rem 0; border-top: 1px solid var(--line); }
+@media (max-width: 640px) { .impact-grid.three { grid-template-columns: 1fr; row-gap: 1.5rem; } .impact-grid.three > div { border-left: 0; } }
