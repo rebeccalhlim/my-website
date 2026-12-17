@@ -358,3 +358,12 @@ img.photo.wide { height: 460px; margin-top: 4rem; }
   .content-cols.c2, .content-cols.c3, .content-cols.c4 { grid-template-columns: 1fr; }
   .content-gallery.g3, .content-gallery.g4 { grid-template-columns: repeat(2, 1fr); }
 }
+
+/* ---- Contact ---- */
+.contact-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; padding: 4.5rem 0 2rem; }
+.contact-card { background: var(--white); padding: 2.5rem 2rem; text-align: center; }
+.contact-card h3 { font-size: 1.3rem; margin: 0; word-break: break-word; }
+.contact-card a { color: var(--charcoal); text-decoration: none; border-bottom: 1px solid var(--grey); }
+.contact-card a:hover { border-color: var(--charcoal); }
+.contact-note { padding: 1rem 0 5rem; color: var(--muted); }
+@media (max-width: 760px) { .contact-grid { grid-template-columns: 1fr; } }

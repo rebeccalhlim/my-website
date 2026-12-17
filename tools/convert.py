@@ -156,8 +156,11 @@ def flatten(blocks):
     out = []
     for b in blocks:
         if b[0] == 'tab':
-            if b[1]: out.append(('h', 2, H.escape(b[1])))
-            out.extend(flatten(b[2])); continue
+            inner = flatten(b[2])
+            firsth = next((x for x in inner if x[0] == 'h'), None)
+            same = firsth and re.sub(r'\W', '', re.sub('<[^>]+>', '', firsth[2])).lower() == re.sub(r'\W', '', b[1]).lower()
+            if b[1] and not same: out.append(('h', 2, H.escape(b[1])))
+            out.extend(inner); continue
         if b[0] != 'row': out.append(b); continue
         cols = [(w, flatten(bl)) for w, bl in b[1]]
         cols = [(w, bl) for w, bl in cols if bl]
@@ -438,6 +441,32 @@ for key, out, title, eyebrow in PAGES:
 {render(blocks, 'page')}
   </div>'''
     write(out, doc(title, first_text(blocks)[:160], body))
+
+contact_body = '''  <section class="article-hero program-hero">
+    <div class="container narrow">
+      <p class="eyebrow light">Get in touch</p>
+      <h1>Contact</h1>
+      <p class="article-sub">We would love to hear from you, whether you are a supporter, a partner or a young woman interested in our programs.</p>
+    </div>
+  </section>
+  <div class="container contact-grid">
+    <div class="contact-card">
+      <p class="eyebrow">Call</p>
+      <h3><a href="tel:+16046447923">604 644 7923</a></h3>
+    </div>
+    <div class="contact-card">
+      <p class="eyebrow">Email</p>
+      <h3><a href="mailto:info@chingtienfoundation.com">info@chingtienfoundation.com</a></h3>
+    </div>
+    <div class="contact-card">
+      <p class="eyebrow">Stay informed</p>
+      <h3><a href="https://us14.list-manage.com/subscribe?u=2e3f7946518aee11b9ec59b4c&amp;id=b888f60ce7" target="_blank" rel="noopener">Subscribe to our newsletter</a></h3>
+    </div>
+  </div>
+  <div class="container narrow center contact-note">
+    <p>The Ching Tien Foundation for Women is a registered Canadian charity<br>83435 9077 RR0001</p>
+  </div>'''
+write('/contact/', doc('Contact', 'Contact the Ching Tien Foundation for Women.', contact_body))
 
 json.dump(posts_meta, open('/home/user/build/posts_meta.json', 'w'), indent=1)
 print('posts', len(posts_meta), 'pages', len(PAGES))
