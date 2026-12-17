@@ -3,27 +3,235 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My Website</title>
+  <title>Ching Tien Foundation for Women – The world needs women leaders</title>
+  <meta name="description" content="Empowering young women from Asia to become changemakers for the future, through scholarships, mentorship and leadership training.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header>
-    <h1>Hello, world 👋</h1>
-    <p class="tagline">This site deploys automatically every time a change is pushed to GitHub.</p>
-    <p class="tagline">✅ Auto-deploy test: this line was added by a push.</p>
+
+  <!-- Navigation -->
+  <header class="nav" id="top">
+    <div class="container nav-inner">
+      <a href="#top" class="logo">
+        <span class="logo-mark" aria-hidden="true">CT</span>
+        <span class="logo-text">Ching Tien Foundation<small>for Women</small></span>
+      </a>
+      <input type="checkbox" id="menu-toggle" class="menu-toggle" aria-label="Open menu">
+      <label for="menu-toggle" class="menu-btn" aria-hidden="true"><span></span></label>
+      <nav class="nav-links">
+        <a href="#about">About</a>
+        <a href="#programs">Programs</a>
+        <a href="#scholars">Scholars</a>
+        <a href="#history">Our history</a>
+        <a href="#news">News</a>
+        <a href="#contact">Contact</a>
+        <a href="#donate" class="btn btn-gold btn-sm">Donate</a>
+      </nav>
+    </div>
   </header>
-  <main>
-    <section class="card">
-      <h2>About</h2>
-      <p>Replace this text with a few lines about you or your project.</p>
-    </section>
-    <section class="card">
-      <h2>Contact</h2>
-      <p>Add a way for people to reach you here.</p>
-    </section>
-  </main>
-  <footer>
-    <p>Last updated: December 2026</p>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Scholarships · Mentorship · Leadership</p>
+        <h1>Empowering young women from Asia to become <em>changemakers</em> for the future.</h1>
+        <p class="lead">We invest deeply in aspiring women leaders, developing confident, global-minded leaders who drive positive change in their communities and in the world.</p>
+        <div class="hero-actions">
+          <a href="#donate" class="btn btn-gold">Support a scholar</a>
+          <a href="#scholars" class="btn btn-ghost">Meet our scholars</a>
+        </div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="photo photo-main"><span>Scholar group photo</span></div>
+        <div class="photo photo-small"><span>Graduation photo</span></div>
+        <div class="hero-badge">
+          <strong>Since 2005</strong>
+          <span>building on the legacy of EGRC</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Impact strip -->
+  <section class="impact">
+    <div class="container impact-grid">
+      <div><strong>20+</strong><span>years supporting women</span></div>
+      <div><strong>[00]</strong><span>scholars supported</span></div>
+      <div><strong>[00]</strong><span>countries represented</span></div>
+      <div><strong>2</strong><span>scholarship programs</span></div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="section" id="about">
+    <div class="container split">
+      <div>
+        <p class="eyebrow">Our mission</p>
+        <h2>More than a scholarship. A community that believes in her.</h2>
+      </div>
+      <div class="prose">
+        <p>Our scholarship programs support young women to pursue advanced academic studies and leadership training in a global setting. Beyond funding, we offer mentorship, learning enrichment, and a powerful community of support, equipping women to thrive in higher education abroad and lead with purpose.</p>
+        <p>Through personalized mentorship and peer-learning cohorts, each student thinks critically about local and international issues and engages in cross-cultural dialogue. She gains hands-on experience in leadership and volunteerism, culminating in a <strong>“Giving Back” project</strong>: her first step towards lasting impact.</p>
+      </div>
+    </div>
+
+    <div class="container pillars">
+      <article class="pillar">
+        <div class="icon" aria-hidden="true">🎓</div>
+        <h3>Scholarships</h3>
+        <p>Funding for advanced academic study in a global setting.</p>
+      </article>
+      <article class="pillar">
+        <div class="icon" aria-hidden="true">🤝</div>
+        <h3>Mentorship</h3>
+        <p>Personal mentors and peer cohorts that walk alongside each scholar.</p>
+      </article>
+      <article class="pillar">
+        <div class="icon" aria-hidden="true">🌏</div>
+        <h3>Leadership</h3>
+        <p>Cross-cultural dialogue and hands-on leadership experience.</p>
+      </article>
+      <article class="pillar">
+        <div class="icon" aria-hidden="true">🌱</div>
+        <h3>Giving back</h3>
+        <p>A “Giving Back” project that creates impact at home.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Programs -->
+  <section class="section section-tint" id="programs">
+    <div class="container">
+      <p class="eyebrow center">Our programs</p>
+      <h2 class="center">Two paths to leadership</h2>
+      <div class="program-grid">
+        <article class="program">
+          <div class="photo"><span>Master's scholar photo</span></div>
+          <div class="program-body">
+            <h3>Master’s Program</h3>
+            <p>Supporting women pursuing graduate study abroad, with mentorship and a global network of peers.</p>
+            <a href="#" class="link">Learn more →</a>
+          </div>
+        </article>
+        <article class="program">
+          <div class="photo"><span>Undergraduate photo</span></div>
+          <div class="program-body">
+            <h3>Undergraduate Leadership Program</h3>
+            <p>Leadership training, learning enrichment and community for undergraduate women leaders.</p>
+            <a href="#" class="link">Learn more →</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Scholar stories -->
+  <section class="section" id="scholars">
+    <div class="container">
+      <p class="eyebrow center">Scholar stories</p>
+      <h2 class="center">In their own words</h2>
+      <div class="quote-grid">
+        <figure class="quote">
+          <div class="avatar" aria-hidden="true">SY</div>
+          <blockquote>“The Ching Tien Foundation does magic. It gives everyone wings to fly and the vision to look beyond themselves.”</blockquote>
+          <figcaption><strong>Sadaf Yaqobi</strong><span>Undergraduate Leadership Program</span></figcaption>
+        </figure>
+        <figure class="quote">
+          <div class="avatar" aria-hidden="true">VS</div>
+          <blockquote>“The Ching Tien Foundation is far more than a scholarship program. It is a community that believes in me, supports me, and inspires me to become the best version of myself.”</blockquote>
+          <figcaption><strong>Vera Sun</strong><span>Master’s Program Scholar</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why women leaders -->
+  <section class="statement" id="history">
+    <div class="container narrow">
+      <p class="eyebrow light">Why it matters</p>
+      <h2>The world needs more women leaders.</h2>
+      <p>Women make up half the global population, but their representation in leadership lags far behind, especially where gender roles are deeply entrenched. Women leaders are more likely to focus on education, healthcare and social welfare, creating more inclusive societies. <strong>When women are empowered to lead, everyone moves forward.</strong></p>
+      <div class="statement-actions">
+        <a href="#" class="btn btn-gold">Our history</a>
+        <a href="#" class="btn btn-ghost-light">About Ching Tien</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- News -->
+  <section class="section" id="news">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">News</p>
+          <h2>Latest from the foundation</h2>
+        </div>
+        <a href="#" class="link">All news →</a>
+      </div>
+      <div class="news-grid">
+        <article class="news">
+          <div class="photo"><span>Medal ceremony photo</span></div>
+          <div class="news-body">
+            <span class="tag">Featured</span>
+            <h3>Ching Tien Receives Meritorious Service Medal</h3>
+            <a href="#" class="link">Read article →</a>
+          </div>
+        </article>
+        <article class="news">
+          <div class="photo"><span>New scholars photo</span></div>
+          <div class="news-body">
+            <span class="tag">Featured</span>
+            <h3>Meet our Foundation’s New Scholars</h3>
+            <a href="#" class="link">Read article →</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Donate -->
+  <section class="donate" id="donate">
+    <div class="container donate-inner">
+      <div>
+        <h2>Help the next changemaker take flight.</h2>
+        <p>Your gift funds scholarships, mentorship and leadership training for young women from Asia.</p>
+      </div>
+      <div class="donate-actions">
+        <a href="#" class="btn btn-plum">Donate now</a>
+        <a href="#" class="btn btn-outline-plum">Subscribe for updates</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer" id="contact">
+    <div class="container footer-grid">
+      <div>
+        <div class="logo logo-light">
+          <span class="logo-mark" aria-hidden="true">CT</span>
+          <span class="logo-text">Ching Tien Foundation<small>for Women</small></span>
+        </div>
+        <p class="muted">Building on the legacy of EGRC (2005–2023).</p>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <p>Tel: <a href="tel:6046447923">604 644 7923</a><br>
+        Email: <a href="mailto:info@chingtienfoundation.com">info@chingtienfoundation.com</a></p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <p><a href="#about">About</a><br><a href="#programs">Programs</a><br><a href="#scholars">Scholars</a><br><a href="#news">News</a></p>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>The Ching Tien Foundation for Women is a registered charity in Canada 83435 9077 RR0001</p>
+      <p>© 2026 Ching Tien Foundation for Women. All Rights Reserved.</p>
+    </div>
   </footer>
+
 </body>
 </html>
